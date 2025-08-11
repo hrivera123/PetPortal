@@ -1,0 +1,39 @@
+<div class="app-wrapper">
+  <header class="header">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light px-4">
+      <a class="navbar-brand d-flex align-items-center" routerLink="/">
+        <img src="assets/home.png" alt="Logo" width="30" class="me-2" />
+        <h1 class="mb-0">🐶 H&J's Pet Adoption Center 🐱</h1>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a routerLink="/" routerLinkActive="active" class="nav-link">Home</a></li>
+          <li class="nav-item"><a routerLink="/pets" routerLinkActive="active" class="nav-link">Available Pets</a></li>
+          <li class="nav-item"><a routerLink="/login" routerLinkActive="active" class="nav-link">Admin</a></li>
+          <!-- <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              Admin
+            </a>
+            <ul class="dropdown-menu">
+              <li><a routerLink="/login" class="dropdown-item">Login</a></li>
+              <li><a class="dropdown-item" href="#">Dashboard</a></li>
+            </ul>
+          </li> -->
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+    <img src="assets/paws.png" alt="Floating Paw" class="floating-paw" />
+  </main>
+
+  <footer class="footer text-center">
+    <p>&copy; {{ currentYear }} Hellen & Joanna. All rights reserved.</p>
+  </footer>
+</div>

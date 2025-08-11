@@ -1,59 +1,197 @@
-# PetAdoptionPortal
+# Pet Adoption Portal
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.4.
+A full-stack web application for pet adoption built with Angular (frontend) and Node.js/Express/MongoDB (backend).
 
-## Development server
+### App
+- Node.js (v14 or higher)
+- MongoDB (local or Atlas)
+- Angular CLI
 
-To start a local development server, run:
+### One-Command Setup
+```bash
+./start-dev.sh
+```
 
+This script will:
+1. Check/start MongoDB
+2. Install backend dependencies
+3. Seed the database
+4. Start the backend server
+5. Start the frontend
+6. Open your browser
+
+### Manual Setup
+
+#### 1. Install Dependencies
+```bash
+# Frontend dependencies
+npm install
+
+# Backend dependencies
+cd backend
+npm install
+cd ..
+```
+
+#### 2. Setup MongoDB
+Install MongoDB locally or use MongoDB Atlas:
+```bash
+# On macOS with Homebrew
+brew tap mongodb/brew
+brew install mongodb-community
+brew services start mongodb/brew/mongodb-community
+```
+
+#### 3. Start Backend Server
+```bash
+cd backend
+npm run dev
+```
+
+#### 4. Seed Database (Optional)
+```bash
+cd backend
+npm run seed
+```
+
+#### 5. Start Frontend
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## 📋 Features
 
-## Code scaffolding
+### 🏠 Public Features
+- **Pet Gallery**: Browse available pets for adoption
+- **Pet Details**: View detailed information about each pet
+- **Adoption Inquiry**: Contact form for adoption inquiries
+- **Email Integration**: Automated email notifications
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### 🔐 Admin Features
+- **Pet Management**: Add, edit, and delete pets
+- **Adoption Status**: Mark pets as adopted
+- **Image Upload**: Upload pet photos
+- **Real-time Updates**: Live data synchronization
 
-```bash
-ng generate component component-name
+## 🛠 Tech Stack
+
+### Frontend
+- **Angular 20** - Modern web framework
+- **TypeScript** - Type-safe development
+- **Bootstrap 5** - Responsive UI components
+- **EmailJS** - Email service integration
+
+### Backend
+- **Node.js** - JavaScript runtime
+- **Express.js** - Web framework
+- **MongoDB** - NoSQL database
+- **Mongoose** - MongoDB object modeling
+- **Multer** - File upload handling
+
+## 📁 Project Structure
+
+```
+pet-adoption-portal/
+├── src/                     # Angular frontend
+│   ├── app/
+│   │   ├── home/           # Home page component
+│   │   ├── pets/           # Pet gallery component
+│   │   ├── manage-pets/    # Admin panel component
+│   │   └── login/          # Login component
+│   └── assets/             # Static assets (images)
+├── backend/                # Node.js backend
+│   ├── server.js          # Main server file
+│   ├── seedData.js        # Database seeding script
+│   ├── uploads/           # Uploaded images
+│   └── package.json       # Backend dependencies
+├── start-dev.sh           # Development startup script
+└── README.md              # This file
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 🌐 API Endpoints
 
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/pets` | Get all pets |
+| GET | `/api/pets/:id` | Get specific pet |
+| POST | `/api/pets` | Create new pet |
+| PUT | `/api/pets/:id` | Update pet |
+| DELETE | `/api/pets/:id` | Delete pet |
+| PATCH | `/api/pets/:id/adopt` | Mark pet as adopted |
+| GET | `/api/health` | Health check |
+
+## 🎯 Usage
+
+### For Visitors
+1. Browse pets on the main gallery
+2. Click on a pet to see details
+3. Use "Inquire" to send adoption requests
+4. Fill out the contact form
+
+### For Administrators
+1. Navigate to `/manage-pets`
+2. View all pets in the database
+3. Add new pets with the form
+4. Delete pets that are no longer available
+5. Upload images for new pets
+
+## 🔧 Development
+
+### Running Tests
 ```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
+# Frontend tests
 ng test
+
+# Backend tests (if implemented)
+cd backend
+npm test
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
+### Building for Production
 ```bash
-ng e2e
+# Build frontend
+ng build --prod
+
+# Production backend
+cd backend
+npm start
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### Environment Configuration
+Backend environment variables (`.env`):
+```
+MONGODB_URI=mongodb://localhost:27017/pet-adoption
+PORT=5000
+NODE_ENV=development
+```
 
-## Additional Resources
+## 🚨 Troubleshooting
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### MongoDB Connection Issues
+- Ensure MongoDB is running: `brew services start mongodb/brew/mongodb-community`
+- Check connection string in `backend/.env`
+- For Atlas: update MONGODB_URI with your cluster connection string
+
+### CORS Issues
+- Backend includes CORS middleware
+- Ensure frontend and backend URLs match
+
+### File Upload Issues
+- Check `backend/uploads/` directory exists
+- Verify file size limits in multer configuration
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test your changes
+5. Submit a pull request
+
+## 📝 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+---
+
+

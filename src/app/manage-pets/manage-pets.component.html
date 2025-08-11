@@ -1,0 +1,111 @@
+<h2>🐾 Manage Pets</h2>
+
+<!-- Error Display -->
+<div *ngIf="error" style="color: red; background: #ffe6e6; padding: 10px; border: 1px solid red; margin: 10px 0;">
+  {{ error }}
+</div>
+
+<!-- Loading Indicator -->
+<div *ngIf="isLoading" style="text-align: center; padding: 20px;">
+  ⏳ Loading...
+</div>
+
+<!-- Add Pet Form -->
+<form (ngSubmit)="addPet()" #petForm="ngForm" *ngIf="!isLoading">
+  <div style="margin: 10px 0;">
+    <input type="text" placeholder="Name *" [(ngModel)]="newPet.name" name="name" required 
+           style="padding: 8px; margin: 5px; width: 200px;" />
+  </div>
+  <div style="margin: 10px 0;">
+    <input type="text" placeholder="Breed *" [(ngModel)]="newPet.breed" name="breed" required 
+           style="padding: 8px; margin: 5px; width: 200px;" />
+  </div>
+  <div style="margin: 10px 0;">
+    <input type="text" placeholder="Age *" [(ngModel)]="newPet.age" name="age" required 
+           style="padding: 8px; margin: 5px; width: 200px;" />
+  </div>
+  <div style="margin: 10px 0;">
+    <textarea placeholder="Description" [(ngModel)]="newPet.description" name="description" 
+              style="padding: 8px; margin: 5px; width: 300px; height: 60px;"></textarea>
+  </div>
+  
+  <!-- Image Upload Section -->
+  <div style="margin: 15px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; background: #f9f9f9;">
+    <h4 style="margin: 0 0 10px 0; color: #333;">Pet Image</h4>
+    
+    <!-- Image URL Option -->
+    <div style="margin: 10px 0;">
+      <label style="display: block; margin-bottom: 5px; font-weight: bold;">Option 1: Image URL</label>
+      <input type="url" placeholder="https://example.com/pet-image.jpg" 
+             [(ngModel)]="newPet.image" name="image" 
+             (ngModelChange)="onImageUrlChange()"
+             style="padding: 8px; margin: 5px; width: 300px;" />
+    </div>
+    
+    <!-- OR Divider -->
+    <div style="text-align: center; margin: 15px 0; color: #666;">
+      <span style="background: #f9f9f9; padding: 0 10px;">OR</span>
+    </div>
+    
+    <!-- File Upload Option -->
+    <div style="margin: 10px 0;">
+      <label style="display: block; margin-bottom: 5px; font-weight: bold;">Option 2: Upload Image File</label>
+      <input type="file" 
+             (change)="onFileSelected($event)" 
+             accept="image/*"
+             #fileInput
+             style="padding: 8px; margin: 5px; width: 300px;" />
+      <div *ngIf="selectedFile" style="margin-top: 5px; color: #4CAF50;">
+        ✅ Selected: {{ selectedFile.name }}
+      </div>
+      <div *ngIf="uploadProgress > 0 && uploadProgress < 100" style="margin-top: 5px;">
+        <div style="background: #e0e0e0; border-radius: 10px; overflow: hidden;">
+          <div style="background: #4CAF50; height: 20px; transition: width 0.3s;" 
+               [style.width.%]="uploadProgress"></div>
+        </div>
+        <small>Upload Progress: {{ uploadProgress }}%</small>
+      </div>
+    </div>
+    
+    <!-- Preview Section -->
+    <div *ngIf="imagePreview" style="margin-top: 10px;">
+      <label style="display: block; margin-bottom: 5px; font-weight: bold;">Preview:</label>
+      <img [src]="imagePreview" alt="Preview" 
+           style="max-width: 200px; max-height: 150px; object-fit: cover; border: 1px solid #ddd; border-radius: 4px;" />
+    </div>
+  </div>
+  
+  <button type="submit" [disabled]="isUploading" 
+          style="background: #4CAF50; color: white; padding: 10px 20px; border: none; cursor: pointer; border-radius: 4px;">
+    <span *ngIf="isUploading">⏳ Adding Pet...</span>
+    <span *ngIf="!isUploading">➕ Add Pet</span>
+  </button>
+</form>
+
+<hr *ngIf="!isLoading" />
+
+<!-- Pet List -->
+<div *ngIf="pets.length === 0 && !isLoading && !error" style="text-align: center; padding: 20px; color: #666;">
+  No pets found. Add some pets to get started!
+</div>
+
+<div *ngFor="let pet of pets" style="border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 8px; background: #f9f9f9;">
+  <div style="display: flex; gap: 15px; align-items: flex-start;">
+    <img *ngIf="pet.image" [src]="getImageUrl(pet.image)" [alt]="pet.name" 
+         (error)="handleImageError($event)"
+         style="max-width: 150px; max-height: 150px; object-fit: cover; border-radius: 8px;">
+    <div style="flex: 1;">
+      <h3 style="margin: 0 0 10px 0; color: #333;">{{ pet.name }}</h3>
+      <p style="margin: 5px 0;"><strong>Breed:</strong> {{ pet.breed }}</p>
+      <p style="margin: 5px 0;"><strong>Age:</strong> {{ pet.age }}</p>
+      <p style="margin: 5px 0;" *ngIf="pet.description"><strong>Description:</strong> {{ pet.description }}</p>
+      <p style="margin: 5px 0;" *ngIf="pet.adopted"><strong>Status:</strong> <span style="color: green;">Adopted ✅</span></p>
+      <div style="margin-top: 10px;">
+        <button *ngIf="pet._id" (click)="deletePet(pet._id!)" 
+                style="background: #f44336; color: white; padding: 8px 15px; border: none; cursor: pointer; border-radius: 4px;">
+          🗑 Delete
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

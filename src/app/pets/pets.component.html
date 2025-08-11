@@ -1,0 +1,71 @@
+<div class="pets-wrapper">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2>Meet Our Cute Companions 🐾</h2>
+    
+   
+   
+  </div>
+
+  <!-- Error Display -->
+  <div *ngIf="error" style="color: #ff6b6b; background: #ffe6e6; padding: 10px; border: 1px solid #ff6b6b; margin: 10px 0; border-radius: 4px;">
+    {{ error }}
+  </div>
+
+  <!-- Loading Indicator -->
+  <div *ngIf="isLoading" style="text-align: center; padding: 40px;">
+    <div style="font-size: 24px; margin-bottom: 10px;">🐾</div>
+    <p>Loading adorable pets...</p>
+  </div>
+
+  <!-- No Pets Message -->
+  <div *ngIf="pets.length === 0 && !isLoading && !error" style="text-align: center; padding: 40px; color: #666;">
+    <div style="font-size: 48px; margin-bottom: 20px;">🐕</div>
+    <h3>No pets available for adoption right now</h3>
+    <p>Please check back later for new furry friends!</p>
+  </div>
+
+  <!-- Pet Cards -->
+  <div class="pet-card" *ngIf="pets.length > 0">
+    <div class="pet" *ngFor="let pet of pets">
+      <img [src]="getImageUrl(pet.image)" [alt]="pet.name" 
+           (error)="handleImageError($event)" />
+      <h3>{{ pet.name }}</h3>
+      <p><strong>{{ pet.breed }}</strong></p>
+      <p><em>{{ pet.age }}</em></p>
+      <p>{{ pet.description }}</p>
+      <button (click)="inquire(pet.name)" class="inquire-button">Inquire</button>
+    </div>
+  </div>
+
+  <!-- 📝 Inquiry Form Modal -->
+  <div *ngIf="formVisible" class="modal-overlay">
+    <div class="modal-content">
+      <button class="close-button" (click)="closeForm()">✖</button>
+      <h3>Inquire about {{ selectedPet }}</h3>
+      <form (ngSubmit)="submitInquiry()" #inquiryForm="ngForm">
+        <label>
+          Your Name:
+          <input type="text" name="name" [(ngModel)]="formData.name" required />
+        </label>
+
+        <label>
+          Your Email:
+          <input type="email" name="email" [(ngModel)]="formData.email" required />
+        </label>
+
+        <label>
+          Message:
+          <textarea name="message" [(ngModel)]="formData.message" 
+                    placeholder="Tell us why you'd like to adopt {{ selectedPet }}..." required></textarea>
+        </label>
+
+        <button type="submit" [disabled]="!inquiryForm.form.valid">Send Inquiry</button>
+      </form>
+
+      <!-- ✅ Status Message -->
+      <div *ngIf="emailStatus" class="email-status">
+        {{ emailStatus }}
+      </div>
+    </div>
+  </div>
+</div>

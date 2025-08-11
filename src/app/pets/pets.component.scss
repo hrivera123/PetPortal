@@ -1,0 +1,255 @@
+/* pets.component.scss */
+.pets-wrapper {
+  padding: 2rem;
+  background-color: #fff5f0;
+  font-family: 'Poppins', sans-serif;
+}
+
+h2 {
+  font-family: 'Comic Sans MS', cursive;
+  text-align: center;
+  color: #ff8c8c;
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.pet-card {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.pet {
+  font-family: 'Comic Sans MS', cursive;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.pet img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.pet h3 {
+  margin: 1rem 0 0.5rem;
+  font-size: 1.2rem;
+  color: #444;
+}
+
+.pet p {
+  color: #666;
+  font-size: 0.95rem;
+}
+.inquire-button {
+  background-color: #ff8c8c;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  padding: 10px 16px;
+  margin-top: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: #ff6b6b;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 140, 140, 0.3); // soft pink tint
+  backdrop-filter: blur(4px); // subtle blur for depth
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.modal-content {
+  background: #fff5f0;
+  padding: 2rem;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 520px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  position: relative;
+  font-family: 'Poppins', sans-serif;
+  color: #444;
+  animation: slideUp 0.4s ease-out;
+}
+
+
+.close-button {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* 🌟 Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 245, 240, 0.85);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* 📝 Modal Content */
+.modal-content {
+  background: #fffaf8;
+  border-radius: 16px;
+  padding: 2rem;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  position: relative;
+  font-family: 'Poppins', sans-serif;
+  animation: slideUp 0.4s ease;
+
+  h3 {
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    color: #ff6b6b;
+    text-align: center;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+
+    label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #444;
+      display: flex;
+      flex-direction: column;
+    }
+
+    input,
+    textarea {
+      padding: 10px 12px;
+      border: 1.5px solid #ffd6d6;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background-color: #fff;
+      transition: border-color 0.3s ease;
+
+      &:focus {
+        border-color: #ff8c8c;
+        outline: none;
+      }
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    button[type="submit"] {
+      background-color: #ff8c8c;
+      color: white;
+      font-weight: 600;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+      &:hover {
+        background-color: #ff6b6b;
+        transform: translateY(-2px);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+  }
+}
+
+/* ❌ Close Button */
+.close-button {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  color: #999;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #ff6b6b;
+  }
+}
+
+/* ✅ Status Message */
+.email-status {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  text-align: center;
+  color: #4CAF50;
+
+  &.error {
+    color: #e74c3c;
+  }
+}
+
+/* ✨ Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

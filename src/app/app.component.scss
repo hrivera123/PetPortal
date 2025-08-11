@@ -1,0 +1,72 @@
+/* === Global Styles === */
+body {
+  background: linear-gradient(to bottom right, #fff8f0, #ffdacc);  // Soft pastel backdrop
+  font-family: 'Comic Sans MS', cursive;
+  color: #694d46;
+  margin: 0;
+}
+
+/* === App Container === */
+.app-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* === Navbar Styles === */
+.navbar {
+  background-color: #fff4f0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  border-bottom: 2px solid #ffdacc;
+  border-radius: 0 0 10px 10px;
+}
+
+.navbar-brand h1 {
+  font-size: 1.6rem;
+  color: #b86b5b;
+  margin: 0;
+}
+
+.navbar a {
+  color: #b86b5b;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.navbar a:hover,
+.navbar .active {
+  background-color: #ffdacc;
+  border-radius: 10px;
+}
+
+/* === Main Content === */
+.main-content {
+  flex-grow: 1;
+  padding: 2rem;
+}
+
+/* === Floating Paw Image === */
+.floating-paw {
+  position: fixed;
+  bottom: -60px;
+  right: 40px;
+  width: 60px;
+  opacity: 0.3;
+  animation: floatUp 8s ease-in-out infinite;
+  z-index: 50;
+}
+
+@keyframes floatUp {
+  0%   { bottom: -60px; opacity: 0.2; transform: rotate(0deg); }
+  50%  { opacity: 0.4; transform: rotate(15deg); }
+  100% { bottom: 100vh; opacity: 0; transform: rotate(-15deg); }
+}
+
+/* === Footer Styles === */
+.footer {
+  text-align: center;
+  background-color: #fff4f0;
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: #694d46;
+}

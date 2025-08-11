@@ -1,0 +1,18 @@
+
+<div class="login-wrapper">
+  <h2>Login</h2>
+  <form (ngSubmit)="submitLogin()" #loginForm="ngForm">
+    <label>
+      Email:
+      <input type="email" name="email" [(ngModel)]="email" required />
+    </label>
+    <label>
+      Password:
+      <input type="password" name="password" [(ngModel)]="password" required />
+    </label>
+    <button class="cta-button" type="submit">Login</button>
+  </form>
+  <div *ngIf="loginStatus" class="login-status">
+    {{ loginStatus }}
+  </div>
+</div>
